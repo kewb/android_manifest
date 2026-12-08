@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TWRP local manifest for the onn. 11 Tablet Pro (onn11TabletPro), on top of the
+  twrp-14.1 minimal manifest, which already brings device/qcom/common,
+  device/qcom/twrp-common and hardware/qcom-caf/bootctrl.
+
+  Install as .repo/local_manifests/ (clone the twrp-14.1 branch of android_manifest there),
+  then sync. Full commands: README.md on the main branch of android_manifest.
+-->
+<manifest>
+    <remote name="kewb" fetch="https://github.com/kewb/" />
+
+    <project path="device/boe/onn11TabletPro" name="android_device_boe_onn11tabletpro" remote="kewb" revision="main" />
+</manifest>
