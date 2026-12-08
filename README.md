@@ -16,7 +16,7 @@ Manifests and conventions for Android development on the **onn. 11 Tablet Pro**.
 | Repository | Path in the source tree | Branches | Contents |
 |---|---|---|---|
 | [android_manifest](https://github.com/kewb/android_manifest) | `.repo/local_manifests` | `main`, `lineage-23.2`, `twrp-14.1`, `kernel` | this repository |
-| [android_device_boe_onn11tabletpro](https://github.com/kewb/android_device_boe_onn11tabletpro) | `device/boe/onn11TabletPro` | `main` (TWRP) | device tree |
+| [android_device_boe_onn11tabletpro](https://github.com/kewb/android_device_boe_onn11tabletpro) | `device/boe/onn11TabletPro` | `twrp-14.1` | device tree |
 | [android_vendor_boe_onn11tabletpro](https://github.com/kewb/android_vendor_boe_onn11tabletpro) | `vendor/boe/onn11TabletPro` | `lineage-23.2` | proprietary blobs from vendor 049 |
 | [android_kernel_boe_sm6225](https://github.com/kewb/android_kernel_boe_sm6225) | `common` (Kleaf) | `lineage-23.2`, `android13-5.15-2026-09` | kernel source: Android Common Kernel with full history |
 | [onn11tabletpro_firmware_tools](https://github.com/kewb/onn11tabletpro_firmware_tools) | standalone | `main` | host tools for stock firmware, partitions and boot images |
