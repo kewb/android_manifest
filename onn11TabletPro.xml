@@ -10,5 +10,5 @@
 <manifest>
     <remote name="kewb" fetch="https://github.com/kewb/" />
 
-    <project path="device/boe/onn11TabletPro" name="android_device_boe_onn11tabletpro" remote="kewb" revision="main" />
+    <project path="device/boe/onn11TabletPro" name="android_device_boe_onn11tabletpro" remote="kewb" revision="twrp-14.1" />
 </manifest>
