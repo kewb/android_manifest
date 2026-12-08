@@ -70,15 +70,18 @@ mkdir lineage && cd lineage
 repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
 git clone -b lineage-23.2 https://github.com/kewb/android_manifest .repo/local_manifests
 repo sync -c -j8
-. build/envsetup.sh
-lunch lineage_onn11TabletPro-bp4a-userdebug
 ```
 
 The local manifest places the device tree at `device/boe/onn11TabletPro`, the vendor tree
 at `vendor/boe/onn11TabletPro` and the sm6225 sepolicy and CAF HALs from XiaomiCreek.
-The kernel is not synced: build it from the `kernel` manifest and stage it into
-`device/boe/onn11TabletPro-kernel` (see the device tree's README). Work in progress: no
-image from this tree is released yet.
+Two things are not synced and must exist before `lunch lineage_onn11TabletPro-bp4a-userdebug`:
+
+- the kernel: build it from the `kernel` manifest and stage it into
+  `device/boe/onn11TabletPro-kernel` (see the device tree's README);
+- `ONN11_AVB_KEY`: the path of your own RSA4096 AVB key, inside the source tree
+  (`BoardConfig.mk` stops with an error when it is unset; test keys are never used).
+
+Work in progress: no image from this tree is released yet.
 
 A Lineage tree synced earlier with the working repository's `onn11.xml` local manifest
 declares the same XiaomiCreek projects; remove that file before adding this one.
