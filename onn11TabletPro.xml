@@ -5,10 +5,8 @@
   Install as .repo/local_manifests/ (clone the lineage-23.2 branch of android_manifest
   there), then sync. Full commands: README.md on the main branch of android_manifest.
 
-  The device tree for this build is still in the project's working repository
-  (device/boe/onn11TabletPro, copied in by its v2-build.sh); it moves to the lineage-23.2
-  branch of android_device_boe_onn11tabletpro. The kernel is prebuilt from the `kernel`
-  manifest (android_kernel_boe_sm6225) and staged into device/boe/onn11TabletPro-kernel.
+  The kernel is prebuilt from the `kernel` manifest (android_kernel_boe_sm6225) and
+  staged into device/boe/onn11TabletPro-kernel; it is not synced from here.
 
   sm6225 open-source pieces come from the XiaomiCreek community (Redmi 15 4G, same SoC).
   Left out on purpose:
@@ -21,6 +19,9 @@
 <manifest>
     <remote name="kewb" fetch="https://github.com/kewb/" />
     <remote name="XiaomiCreek" fetch="https://github.com/XiaomiCreek" clone-depth="1" />
+
+    <!-- Device tree -->
+    <project path="device/boe/onn11TabletPro" name="android_device_boe_onn11tabletpro" remote="kewb" revision="lineage-23.2" />
 
     <!-- Proprietary blobs (onn. vendor 049) -->
     <project path="vendor/boe/onn11TabletPro" name="android_vendor_boe_onn11tabletpro" remote="kewb" revision="lineage-23.2" />
