@@ -18,7 +18,7 @@ Manifests and conventions for Android development on the **onn. 11 Tablet Pro**.
 | [android_manifest](https://github.com/kewb/android_manifest) | `.repo/local_manifests` | `main`, `lineage-23.2`, `twrp-14.1`, `kernel` | this repository |
 | [android_device_boe_onn11tabletpro](https://github.com/kewb/android_device_boe_onn11tabletpro) | `device/boe/onn11TabletPro` | `lineage-23.2`, `twrp-14.1` | device tree |
 | [android_vendor_boe_onn11tabletpro](https://github.com/kewb/android_vendor_boe_onn11tabletpro) | `vendor/boe/onn11TabletPro` | `lineage-23.2` | proprietary blobs from vendor 049 |
-| [android_kernel_boe_sm6225](https://github.com/kewb/android_kernel_boe_sm6225) | `common` (Kleaf) | `lineage-23.2`, `android13-5.15-2026-09` | kernel source: Android Common Kernel with full history |
+| [android_kernel_boe_sm6225](https://github.com/kewb/android_kernel_boe_sm6225) | `common` (Kleaf) | `lineage-23.2`, `android13-5.15-2026-09`, `android13-5.15-2026-12` | kernel source: Android Common Kernel with full history |
 | [onn11tabletpro_firmware_tools](https://github.com/kewb/onn11tabletpro_firmware_tools) | standalone | `main` | host tools for stock firmware, partitions and boot images |
 
 ## Branches of this repository
@@ -59,9 +59,11 @@ repo sync -c -j8
 tools/bazel run //common:kernel_aarch64_dist -- --dist_dir=out/dist
 ```
 
-Every project except `common` is pinned to Google's build 16965219. A kernel built this way
-has to pass the identity and ABI gates (`k1-gate1.sh` in the firmware tools) before it is
-flashed.
+Every project except `common` is pinned to the commits Google's `kernel/superproject` records
+for `common-android13-5.15-2026-12`. Google has no GKI release build of that branch yet, so
+there is no Google binary to compare against; the ABI gate (`k1-gate1.sh` in the firmware
+tools) still has to pass before a kernel is flashed. The toolchain is Clang/LLVM only
+(`LLVM=1`, clang `r450784e`).
 
 ### LineageOS 23.2
 
@@ -97,8 +99,8 @@ These follow LineageOS and TWRP practice.
 - **Commit subjects** start with the area: `onn11TabletPro: Add fastbootd`,
   `sepolicy: Allow init to mount pstore`. Imperative mood, at most about 72 characters, then
   a blank line and a body that says why.
-- **Kernel:** history is never squashed or rebased. The upstream branch
-  (`android13-5.15-2026-09`) is kept unchanged. Upstream updates come in as merges
+- **Kernel:** history is never squashed or rebased. The upstream
+  branches (`android13-5.15-2026-09`, `android13-5.15-2026-12`) are kept unchanged. Upstream updates come in as merges
   (`Merge tag 'android13-5.15-<date>_r<n>' of https://android.googlesource.com/kernel/common`).
   Cherry-picks keep Android's tags: `UPSTREAM:` (verbatim from Linus' tree), `BACKPORT:`
   (adapted), `FROMGIT:` / `FROMLIST:`, `ANDROID:` (Android-only). Device changes use their
