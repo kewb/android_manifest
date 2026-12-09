@@ -2,11 +2,17 @@
 <!--
   Kernel build manifest for the onn. 11 Tablet Pro (SM6225 khaje), Kleaf / android13-5.15.
 
-  Taken from Google's build 16965219 (manifest_16965219.xml, kernel_aarch64,
-  android13-5.15-2026-09, KMI generation 8). Every project is pinned to the same commit as
-  in Google's build except `common`, which comes from android_kernel_boe_sm6225: the same
-  history plus our commits on the lineage-23.2 branch.
+  Pinned to Google's android13-5.15-2026-12 branch (KMI generation 8): every project is at
+  the commit that kernel/superproject records on its common-android13-5.15-2026-12 branch
+  (superproject a6f8db2af74e, 2026-12-04), except `common`, which comes from
+  android_kernel_boe_sm6225: the same history plus our commits on the lineage-23.2 branch.
+  Google has published no GKI release build of this branch yet. The previous pins came from
+  release build 16965219 (android13-5.15-2026-09_r6); only build/kernel differs.
   Google's <superproject> element is removed: it pins Google's own `common`.
+
+  Toolchain: Clang/LLVM only (LLVM=1, clang-r450784e from common/build.config.constants,
+  in prebuilts/clang/host/linux-x86). The gcc project below is only the host glibc
+  sysroot, not a kernel compiler.
 
   Use with repo init on the `kernel` branch of android_manifest. Full commands: README.md
   on the main branch of android_manifest.
@@ -17,7 +23,7 @@
 
   <default revision="master-kernel-build-2022" remote="aosp" sync-j="4" />
 
-  <project path="build/kernel" name="kernel/build" revision="93b9a9fabe1d6a0784a0dd2034ce9b8cbcfdfdb1">
+  <project path="build/kernel" name="kernel/build" revision="6be7c7a5fe1b68d5d0cf4b5942290a1be14d34f6">
     <linkfile dest="tools/bazel" src="kleaf/bazel.sh" />
     <linkfile dest="WORKSPACE" src="kleaf/bazel.WORKSPACE" />
     <linkfile dest="build/build.sh" src="build.sh" />
